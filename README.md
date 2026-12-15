@@ -47,6 +47,30 @@ python tests.py
 
 ## Um comando por experimento
 
+Rode na raiz do repositório, com GPU:
+
+```bash
+python train.py --config configs/vanilla_fp32.yaml               
+python benchmark.py --config configs/benchmark_otimizacoes.yaml  
+
+# Os quatro treinos principais
+python train.py --config configs/vanilla_otimizado.yaml          # Treino 1: vanilla otimizado
+python train.py --config configs/moe_ativos.yaml                 # Treino 2: MoE com parâmetros ativos = vanilla
+python train.py --config configs/moe_total.yaml                  # Treino 3: MoE com parâmetros totais = vanilla
+python train.py --config configs/rmsnorm_swiglu.yaml             # Treino 4: RMSNorm + SwiGLU
+
+# Ablações
+python train.py --config configs/vanilla_seed124.yaml            # ruído entre seeds
+python train.py --config configs/moe_ativos_sem_aux.yaml         # MoE sem perda auxiliar (λ = 0)
+
+# Comparação e análises (depois dos treinos)
+python benchmark.py --config configs/benchmark_modelos.yaml      # tokens/s dos 4 modelos na mesma sessão
+python comparar.py --config configs/comparacao.yaml              # hashes, BPB na validação, tabela final, gerações
+python analisar_moe.py --config configs/moe_ativos.yaml          # roteamento dos especialistas
+python analisar_moe.py --config configs/moe_total.yaml
+python analisar_moe.py --config configs/moe_ativos_sem_aux.yaml
+```
+
 | Experimento | Comando | Config | Saídas |
 |---|---|---|---|
 | Vanilla do livro em fp32 (linha de base) | `python train.py --config configs/vanilla_fp32.yaml` | `vanilla_fp32.yaml` | `checkpoints/vanilla_fp32.pt`, `logs/vanilla_fp32_log.csv` |
@@ -146,7 +170,7 @@ O vanilla em fp32 chega a val loss 4,650 (`vanilla_fp32_log.csv`). A diferença 
 |---|---|
 | `<nome>_log.csv` | uma linha a cada ~167 passos: passo, tokens vistos, loss de treino e de validação (LM, auxiliar e total), perplexidade, LR, tokens/s, memória de pico, tempo acumulado |
 | `<nome>_moe_stats.json` | fração de seleção de cada especialista por camada e entropia do roteamento, a cada avaliação |
-| `<nome>_config.json` | config usada e versões das bibliotecas (gerado pelo `train.py`) |
+| `<nome>_config.json` | config usada e versões das bibliotecas. Só é gerado quando se roda o `train.py` |
 | `benchmark_*.csv` | tokens/s, memória e loss média nos passos medidos |
 | `comparacao_final.csv`, `bpb_validacao.csv`, `hashes_checkpoints.csv`, `geracoes_finais.csv` | tabela final, BPB, manifesto SHA-256 e gerações com os três prompts fixos |
 | `<nome>_rotas_categoria.csv`, `_rotas_centro.csv`, `_top_tokens.csv` | roteamento dos especialistas por categoria de token, por centro e tokens característicos (lift) |
