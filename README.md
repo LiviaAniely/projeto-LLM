@@ -164,6 +164,17 @@ O vanilla em fp32 chega a val loss 4,650 (`vanilla_fp32_log.csv`). A diferença 
 
 **BPB no teste:** [a preencher em até 48 h após a liberação do teste, com `evaluate.py`].
 
+## O que foi verificado
+
+Os scripts foram testados no [Colab](https://colab.research.google.com/drive/1UA6h9eQiSiHcKK3-0aVkwo7ehB6vmm-L?usp=sharing), a partir de um clone deste repositório e com os checkpoints baixados do link acima:
+
+| Comando | Resultado | Referência |
+|---|---|---|
+| `python tests.py` | 3 testes OK (SDPA igual à atenção do livro e causal; MoE; RMSNorm + SwiGLU com 11.422.976 parâmetros) | contagens da Tabela 1 do artigo |
+| `python evaluate.py --checkpoint checkpoints/vanilla_otimizado.pt --texto corpus/val.txt` | SHA-256 `a73b5137…`, BPB 1,3449 | `logs/bpb_validacao.csv`: 1,3449 |
+| `python evaluate.py --checkpoint checkpoints/moe_ativos.pt --texto corpus/val.txt` | SHA-256 `5ee90820…`, BPB 1,3108 | `logs/bpb_validacao.csv`: 1,3108 |
+| `python train.py --config configs/vanilla_otimizado.yaml` (com o checkpoint completo em `checkpoints/`) | 1.675 passos, warmup 335; reconhece o checkpoint completo e não o sobrescreve; val loss 4,6665 | `logs/vanilla_otimizado_log.csv` |
+
 ## Logs
 
 | Arquivo | Conteúdo |
