@@ -1,0 +1,16 @@
+# Comparação final: BPB na validação, tabela de resultados, manifesto SHA-256 e gerações.
+principais:                     
+  - configs/vanilla_otimizado.yaml
+  - configs/moe_ativos.yaml
+  - configs/moe_total.yaml
+  - configs/rmsnorm_swiglu.yaml
+ablacoes:
+  - configs/vanilla_seed124.yaml
+  - configs/moe_ativos_sem_aux.yaml
+texto_validacao: corpus/val.txt
+geracao:                         
+  max_new_tokens: 100
+  temperature: 0.8
+  top_k: 50
+  top_p: 0.9
+  seed: 123

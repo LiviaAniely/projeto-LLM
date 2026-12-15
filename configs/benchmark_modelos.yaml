@@ -1,0 +1,9 @@
+# Throughput dos quatro modelos comparados, na mesma sessão (fp16 + SDPA + fused + compile).
+nome: benchmark_modelos     
+passos_medidos: 200
+passos_aquecimento: 30          
+modelos:                      
+  - configs/vanilla_otimizado.yaml
+  - configs/moe_ativos.yaml
+  - configs/moe_total.yaml
+  - configs/rmsnorm_swiglu.yaml

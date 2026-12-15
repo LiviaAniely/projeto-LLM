@@ -1,0 +1,11 @@
+# H1: ganho de throughput de cada otimização, acrescentada uma por vez sobre o vanilla fp32.
+nome: benchmark_otimizacoes      
+base: configs/vanilla_fp32.yaml 
+passos_medidos: 200
+passos_aquecimento: 10
+etapas:
+  "Antes (FP32/manual)": [false, false, false, false]
+  "+ fp16/GradScaler":   [true,  false, false, false]
+  "+ SDPA":              [true,  true,  false, false]
+  "+ AdamW fused":       [true,  true,  true,  false]
+  "+ torch.compile":     [true,  true,  true,  true]

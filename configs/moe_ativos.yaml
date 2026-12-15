@@ -1,0 +1,48 @@
+# Treino 2: MoE com parâmetros ativos por token iguais aos do vanilla.
+nome: moe_ativos 
+tipo_modelo: moe_ativos
+
+modelo:
+  vocab_size: 16000
+  context_length: 256
+  emb_dim: 256
+  n_heads: 4
+  n_layers: 4
+  drop_rate: 0.1
+  qkv_bias: false
+
+moe: 
+  pareamento: ativos 
+  hidden_dim: 512
+  num_experts: 8
+  top_k: 2
+
+treino:
+  epocas: 1
+  batch_size: 64
+  seed: 123
+  seed_inicializacao: 123
+  otimizador: adamw
+  initial_lr: 3.0e-5
+  peak_lr: 1.0e-3
+  min_lr: 1.0e-6
+  warmup_fraction: 0.2
+  weight_decay: 0.1
+  grad_clip_norm: 1.0
+  lambda_aux: 0.01
+  avaliacoes: 10
+  eval_iter: 10
+  checkpoint_freq: 500
+
+otimizacoes:
+  usar_amp: true
+  fused: true
+  usar_compile: true
+
+dados:
+  corpus: corpus
+  cache: cache
+
+saida:
+  dir_checkpoints: checkpoints
+  dir_logs: logs
