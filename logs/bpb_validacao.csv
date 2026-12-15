@@ -1,0 +1,7 @@
+modelo,val_bpb
+vanilla_otimizado,1.3448831007912525
+moe_ativos,1.310818478378685
+moe_total,1.3640653338219109
+rmsnorm_swiglu,1.3334737782679373
+vanilla_seed124,1.340925030217896
+moe_ativos_sem_aux,1.3151361819778289
