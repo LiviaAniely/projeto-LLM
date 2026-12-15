@@ -174,7 +174,3 @@ O vanilla em fp32 chega a val loss 4,650 (`vanilla_fp32_log.csv`). A diferença 
 | `benchmark_*.csv` | tokens/s, memória e loss média nos passos medidos |
 | `comparacao_final.csv`, `bpb_validacao.csv`, `hashes_checkpoints.csv`, `geracoes_finais.csv` | tabela final, BPB, manifesto SHA-256 e gerações com os três prompts fixos |
 | `<nome>_rotas_categoria.csv`, `_rotas_centro.csv`, `_top_tokens.csv` | roteamento dos especialistas por categoria de token, por centro e tokens característicos (lift) |
-
-## Notebook
-
-O `PROJETO_LLM_LiviaAnielydeOliveiraAlmeida.ipynb` tem o código completo, com a explicação de cada parte, as conferências com o código do livro e as saídas da execução reportada.
