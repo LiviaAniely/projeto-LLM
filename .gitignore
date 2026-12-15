@@ -1,0 +1,7 @@
+corpus/
+corpus.zip
+cache/
+checkpoints/
+*.pt
+*.pt.tmp
+__pycache__/
